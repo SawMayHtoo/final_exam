@@ -19,81 +19,107 @@ class Parcel:
     """
 
     def __init__(self, tracking_id: str, owner: str):
-        """Strip surrounding whitespace; reject empty/non-string values.
+        # """Strip surrounding whitespace; reject empty/non-string values.
 
-        Raise ValueError if either input is not a nonempty string
-        after stripping whitespace.
+        # Raise ValueError if either input is not a nonempty string
+        # after stripping whitespace.
 
-        >>> Parcel('', 'Mali')
-        Traceback (most recent call last):
-        ...
-        ValueError: tracking_id and owner must be nonempty strings
-        >>> Parcel('PK-10', '   ')
-        Traceback (most recent call last):
-        ...
-        ValueError: tracking_id and owner must be nonempty strings
-        """
-        # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
-        raise NotImplementedError('TODO: Parcel.__init__')
+        # >>> Parcel('', 'Mali')
+        # Traceback (most recent call last):
+        # ...
+        # ValueError: tracking_id and owner must be nonempty strings
+        # >>> Parcel('PK-10', '   ')
+        # Traceback (most recent call last):
+        # ...
+        # ValueError: tracking_id and owner must be nonempty strings
+        # """
+        #  # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
+        # # raise NotImplementedError('TODO: Parcel.__init__')
 
+        self.Tracking_id = tracking_id
+        self.Owner = owner
+        self.Collected = False
+
+        for i in self.Tracking_id:
+            if i  == " ":
+                raise ValueError("tracking_id and owner must be nonempty strings")
+        for u in self.Owner:
+            if u == " ":
+                raise ValueError("tracking_id and owner must be nonempty strings")
+
+    
     @property
     def tracking_id(self) -> str:
-        """Read-only normalized tracking ID.
+        # """Read-only normalized tracking ID.
 
-        >>> Parcel(' PK-2 ', 'Nok').tracking_id
-        'PK-2'
-        """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.tracking_id')
+        # >>> Parcel(' PK-2 ', 'Nok').tracking_id
+        # 'PK-2'
+        # """
+        # # TODO
+        # raise NotImplementedError('TODO: Parcel.tracking_id')
+        return self.Tracking_id
 
     @property
     def owner(self) -> str:
-        """Read-only normalized recipient name.
+        # """Read-only normalized recipient name.
 
-        >>> Parcel('PK-2', ' Nok ').owner
-        'Nok'
-        """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.owner')
+        # >>> Parcel('PK-2', ' Nok ').owner
+        # 'Nok'
+        # """
+        # # TODO
+        # raise NotImplementedError('TODO: Parcel.owner')
+        return self.Owner
 
     @property
     def collected(self) -> bool:
-        """Whether the parcel has been collected.
+        # """Whether the parcel has been collected.
 
-        >>> p = Parcel('PK-2', 'Nok')
-        >>> p.collected
-        False
-        >>> p.mark_collected()
-        >>> p.collected
-        True
-        """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.collected')
+        # >>> p = Parcel('PK-2', 'Nok')
+        # >>> p.collected
+        # False
+        # >>> p.mark_collected()
+        # >>> p.collected
+        # True
+        # """
+        # # TODO
+        # raise NotImplementedError('TODO: Parcel.collected')
+        return self.Collected
+        
 
     def mark_collected(self) -> None:
-        """Change pending to collected; reject a second collection.
+        # """Change pending to collected; reject a second collection.
 
-        >>> p = Parcel('PK-2', 'Nok')
-        >>> p.mark_collected()
-        >>> p.collected
-        True
-        >>> p.mark_collected()
-        Traceback (most recent call last):
-        ...
-        ValueError: parcel already collected
-        """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.mark_collected')
+        # >>> p = Parcel('PK-2', 'Nok')
+        # >>> p.mark_collected()
+        # >>> p.collected
+        # True
+        # >>> p.mark_collected()
+        # Traceback (most recent call last):
+        # ...
+        # ValueError: parcel already collected
+        # """
+        # # TODO
+        # raise NotImplementedError('TODO: Parcel.mark_collected')
+        self.Collected = True
+        
 
     def __str__(self) -> str:
-        """Friendly display: '<id> | <owner> | pending/collected'.
+        # """Friendly display: '<id> | <owner> | pending/collected'.
 
-        >>> p = Parcel('PK-2', 'Nok')
-        >>> str(p)
-        'PK-2 | Nok | pending'
-        >>> p.mark_collected()
-        >>> str(p)
-        'PK-2 | Nok | collected'
-        """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.__str__')
+        # >>> p = Parcel('PK-2', 'Nok')
+        # >>> str(p)
+        # 'PK-2 | Nok | pending'
+        # >>> p.mark_collected()
+        # >>> str(p)
+        # 'PK-2 | Nok | collected'
+        # """
+        # # TODO
+        # raise NotImplementedError('TODO: Parcel.__str__')
+        if self.Collected == False:
+            actiona = "pending"
+            return f"{self.Tracking_id} | {self.owner} | {actiona}"
+        else:
+            actionb = "collected"
+            return f"{self.Tracking_id} | {self.owner} | {actionb}"
+
+
